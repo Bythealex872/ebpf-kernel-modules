@@ -1,0 +1,8 @@
+#CARGAR
+sudo bpftool prog load xdp-drop.o /sys/fs/bpf/my_xdp_prog
+sudo bpftool net attach xdp pinned /sys/fs/bpf/my_xdp_prog dev lo
+
+
+
+alex@alex:~/Documentos/ebpf-TopDown/src/xdp$ sudo bpftool net detach xdp dev lo
+alex@alex:~/Documentos/ebpf-TopDown/src/xdp$ sudo rm /sys/fs/bpf/my_xdp_prog
